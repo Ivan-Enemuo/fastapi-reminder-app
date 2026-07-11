@@ -1,0 +1,7 @@
+app/venv/
+___pycache__/
+*.pyc
+.env
+.vscode/
+.idea/
+New Microsoft Excel Worksheet.xlsx

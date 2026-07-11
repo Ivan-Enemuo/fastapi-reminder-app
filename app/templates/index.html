@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reminder App</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='/style.css') }}"
+    >
+</head>
+
+<body>
+    <main class="app-container">
+        <section class="header">
+            <div>
+                <p class="eyebrow">Stay organised</p>
+                <h1>My Reminders</h1>
+                <p class="subtitle">
+                    Keep track of everything you need to do.
+                </p>
+            </div>
+
+            <div class="reminder-count">
+                <span id="reminder-count">0</span>
+                <small>reminders</small>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <form id="reminder-form" class="reminder-form">
+                <h2>Create reminder</h2>
+
+                <div class="form-group">
+                    <label for="title">Title</label>
+
+                    <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        placeholder="What do you need to do?"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Add some details..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="due-date">Due date</label>
+
+                    <input
+                        id="due-date"
+                        name="due_date"
+                        type="date"
+                    >
+                </div>
+
+                <button type="submit" class="create-button">
+                    Create reminder
+                </button>
+
+                <p id="form-message" class="form-message"></p>
+            </form>
+
+            <section class="reminders-section">
+                <div class="section-heading">
+                    <h2>Your reminders</h2>
+
+                    <button
+                        id="refresh-button"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        Refresh
+                    </button>
+                </div>
+
+                <div id="reminder-list" class="reminder-list">
+                    <p class="empty-message">Loading reminders...</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', path='/app.js') }}"></script>
+</body>
+</html>
