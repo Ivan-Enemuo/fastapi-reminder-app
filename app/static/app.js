@@ -46,7 +46,7 @@ function displayReminders(reminders) {
             const dueDate = reminder.due_date
                 ? formatDate(reminder.due_date)
                 : "No due date";
-
+            
             return `
                 <article class="reminder-card">
                     <span class="reminder-id">#${reminder.id}</span>
@@ -68,6 +68,15 @@ function displayReminders(reminders) {
 
                         <span class="badge">
                             ${dueDate}
+                        </span>
+                        <span class="badge">
+                            <button
+                                class="delete-button"
+                                type="button"
+                                data-id="${reminder.id}"
+                            >
+                                Delete
+                            </button>
                         </span>
                     </div>
                 </article>
@@ -126,6 +135,46 @@ reminderForm.addEventListener("submit", async (event) => {
 });
 
 refreshButton.addEventListener("click", loadReminders);
+
+reminderList.addEventListener("click", async (event) => {
+    const deleteButton = event.target.closest(".delete-button");
+
+    if (!deleteButton) {
+        return;
+    }
+
+    const reminderId = deleteButton.dataset.id;
+
+    if (!reminderId) {
+        return;
+    }
+
+    const confirmed = window.confirm("Delete this reminder?");
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/reminderD?Id=${reminderId}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+
+            throw new Error(errorData.detail || "Could not delete reminder.");
+        }
+
+        formMessage.textContent = "Reminder deleted successfully.";
+        formMessage.className = "form-message success";
+
+        await loadReminders();
+    } catch (error) {
+        formMessage.textContent = error.message;
+        formMessage.className = "form-message error";
+    }
+});
 
 function formatDate(dateString) {
     const date = new Date(`${dateString}T00:00:00`);

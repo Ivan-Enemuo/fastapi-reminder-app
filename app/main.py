@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -60,16 +60,35 @@ def put_reminders(reminder: ReminderCreate):
 @app.get("/reminder")
 def get_reminder(Id):
     db = SessionLocal()
-    rem = db.get(models.Reminder, Id)
-    db.commit()
-    db.close()
+    rem
+    try:
+        rem = db.get(models.Reminder, Id)
+        db.commit()
+    finally:
+        db.close()
     return rem
 @app.patch("/edit")
-
-@app.delete("/reminderD")
-def delete_reminder(Id):
+def edit_reminder(Id,reminder: ReminderCreate):
     db = SessionLocal()
-    rem = db.get(models.Reminder, Id)
-    db.delete(rem)
-    db.commit()
-    db.close()
+    try:
+        rem = db.get(models.Reminder, Id)
+        rem.title = reminder.title
+        rem.due_date = reminder.due_date
+        rem.description = reminder.description
+        db.commit()
+    finally:
+        db.close()
+@app.delete("/reminderD")
+def delete_reminder(Id: int):
+    db = SessionLocal()
+    try:
+        rem = db.get(models.Reminder, Id)
+
+        if rem is None:
+            raise HTTPException(status_code=404, detail="Reminder not found")
+
+        db.delete(rem)
+        db.commit()
+        return {"message": "Reminder deleted successfully"}
+    finally:
+        db.close()

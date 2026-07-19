@@ -4,3 +4,4 @@ class ReminderCreate(BaseModel):
     title: str
     description: str
     due_date: date
+
