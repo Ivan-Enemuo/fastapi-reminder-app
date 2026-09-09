@@ -129,18 +129,6 @@ Example request body for `POST /reminders`:
 }
 ```
 
-## Important Notes
-
-This project currently depends on a local PostgreSQL server. That does not prevent having a README; the database setup is simply part of the documented prerequisites.
-
-The current source also contains environment-specific configuration that should be updated before sharing or deploying the project:
-
-- `database.py` contains a hardcoded PostgreSQL connection string. Do not commit real passwords. Prefer an environment variable such as `DATABASE_URL`.
-- `main.py` contains absolute Windows paths for the `static` and `templates` directories. These paths will not work if the project is moved to another computer.
-- The `Reminder` model requires `user_id`, but the create route does not currently assign one. Creating a reminder may therefore fail until user handling is implemented or the field is made optional.
-- The application creates database tables automatically on startup with SQLAlchemy. A migration tool such as Alembic would be a better choice as the schema evolves.
-
-## Troubleshooting
 
 ### Cannot connect to PostgreSQL
 
